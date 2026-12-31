@@ -118,8 +118,7 @@ func Execute() error {
 	rootCmd.SetOut(os.Stdout)
 	rootCmd.SetErr(os.Stderr)
 	if err := rootCmd.ExecuteContext(context.Background()); err != nil {
-		var ce *check.ExitError
-		if errors.As(err, &ce) {
+		if _, ok := errors.AsType[*check.ExitError](err); ok {
 			return err
 		}
 		return &check.ExitError{Code: 3, Err: err}
