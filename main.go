@@ -15,8 +15,7 @@ func main() {
 		os.Exit(0)
 	}
 
-	var ce *check.ExitError
-	if errors.As(err, &ce) {
+	if ce, ok := errors.AsType[*check.ExitError](err); ok {
 		if ce.Err != nil {
 			fmt.Fprintln(os.Stderr, "diggity:", ce.Err)
 		}
